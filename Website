@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoachGPT Prompt Mastery — Premium ChatGPT Coaching Prompts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0A0A0B;
+    --graphite: #141416;
+    --surface: #1A1A1E;
+    --surface-2: #222228;
+    --border: rgba(255,255,255,0.07);
+    --border-light: rgba(255,255,255,0.12);
+    --gold: #C9A84C;
+    --gold-light: #E8C56A;
+    --gold-dim: rgba(201,168,76,0.15);
+    --gold-glow: rgba(201,168,76,0.08);
+    --white: #FAFAF8;
+    --off-white: #E8E8E4;
+    --muted: rgba(255,255,255,0.45);
+    --muted-2: rgba(255,255,255,0.25);
+    --blue: #4A8FE8;
+    --blue-dim: rgba(74,143,232,0.12);
+    --emerald: #3DBFA0;
+    --radius: 12px;
+    --radius-lg: 20px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ── UTILITY ── */
+  .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  .serif { font-family: 'Cormorant Garamond', serif; }
+  .mono { font-family: 'DM Mono', monospace; }
+  .gold { color: var(--gold); }
+  .muted { color: var(--muted); }
+  .tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); background: var(--gold-dim); border: 1px solid rgba(201,168,76,0.25);
+    padding: 5px 12px; border-radius: 100px;
+  }
+  .section { padding: 100px 0; }
+  .section-sm { padding: 70px 0; }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .section-sub {
+    font-size: 17px; color: var(--muted); max-width: 560px; line-height: 1.7;
+    margin-top: 16px;
+  }
+  .divider { height: 1px; background: var(--border); }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 18px 0;
+    background: rgba(10,10,11,0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s ease;
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 1160px; margin: 0 auto; padding: 0 24px;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a {
+    font-size: 14px; font-weight: 400; color: var(--muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--gold); color: var(--black) !important;
+    padding: 9px 22px; border-radius: 8px;
+    font-weight: 600 !important; font-size: 14px !important;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
+  @media (max-width: 768px) { .nav-links { display: none; } }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 0 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 30%, rgba(201,168,76,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 20% 80%, rgba(74,143,232,0.05) 0%, transparent 50%);
+  }
+  .hero-grid-lines {
+    position: absolute; inset: 0; z-index: 0; opacity: 0.03;
+    background-image:
+      linear-gradient(rgba(255,255,255,1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  @media (max-width: 900px) { .hero-inner { grid-template-columns: 1fr; gap: 48px; } }
+  .hero-eyebrow { margin-bottom: 20px; }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 6vw, 74px);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-subtitle {
+    font-size: 18px; color: var(--muted); line-height: 1.7; margin-bottom: 40px; max-width: 480px;
+  }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold); color: var(--black);
+    font-size: 15px; font-weight: 600; padding: 14px 28px;
+    border-radius: var(--radius); border: none; cursor: pointer;
+    text-decoration: none; transition: all 0.25s ease;
+    letter-spacing: 0.01em;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,168,76,0.25); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--white);
+    font-size: 15px; font-weight: 500; padding: 14px 28px;
+    border-radius: var(--radius); border: 1px solid var(--border-light); cursor: pointer;
+    text-decoration: none; transition: all 0.25s ease;
+  }
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.04); }
+  .hero-trust { display: flex; align-items: center; gap: 20px; }
+  .trust-item { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); }
+  .trust-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); }
+
+  /* Hero visual */
+  .hero-visual { position: relative; }
+  .hero-card-stack { position: relative; height: 440px; }
+  .hero-card {
+    position: absolute;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    transition: transform 0.4s ease;
+  }
+  .hero-card:nth-child(1) { top: 40px; right: 0; width: 100%; z-index: 1; transform: rotate(2.5deg); opacity: 0.4; }
+  .hero-card:nth-child(2) { top: 20px; right: 10px; width: 96%; z-index: 2; transform: rotate(1deg); opacity: 0.7; }
+  .hero-card:nth-child(3) { top: 0; right: 20px; width: 92%; z-index: 3; transform: rotate(0deg); }
+  .hero-card-label { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .hero-card-title { font-size: 17px; font-weight: 500; margin-bottom: 12px; }
+  .hero-card-body { font-size: 13px; color: var(--muted); line-height: 1.6; font-family: 'DM Mono', monospace; }
+  .hero-card-footer { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .badge { font-size: 11px; background: var(--gold-dim); color: var(--gold); padding: 4px 10px; border-radius: 100px; font-weight: 500; }
+  @media (max-width: 900px) { .hero-card-stack { height: 340px; } }
+
+  /* ── SOCIAL PROOF BAR ── */
+  .proof-bar { padding: 28px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--graphite); }
+  .proof-bar-inner { display: flex; align-items: center; justify-content: center; gap: 48px; flex-wrap: wrap; }
+  .proof-item { text-align: center; }
+  .proof-num { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 400; color: var(--gold); line-height: 1; }
+  .proof-label { font-size: 12px; color: var(--muted); margin-top: 4px; letter-spacing: 0.05em; }
+
+  /* ── PAIN ── */
+  .pain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 56px; }
+  .pain-card {
+    padding: 28px; border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .pain-card:hover { border-color: var(--border-light); transform: translateY(-3px); }
+  .pain-icon { font-size: 28px; margin-bottom: 14px; }
+  .pain-card h3 { font-size: 16px; font-weight: 500; margin-bottom: 8px; }
+  .pain-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* ── SOLUTION ── */
+  .solution-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  @media (max-width: 900px) { .solution-inner { grid-template-columns: 1fr; } }
+  .solution-features { display: flex; flex-direction: column; gap: 24px; margin-top: 40px; }
+  .solution-feature { display: flex; gap: 16px; align-items: flex-start; }
+  .feature-icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: var(--gold-dim); border: 1px solid rgba(201,168,76,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .feature-text h4 { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .feature-text p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .solution-visual {
+    position: relative; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 40px; overflow: hidden;
+  }
+  .solution-visual::before {
+    content: ''; position: absolute; top: -60px; right: -60px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.1) 0%, transparent 70%);
+  }
+  .categories-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cat-chip {
+    display: flex; align-items: center; gap: 9px;
+    padding: 12px 14px; border-radius: 10px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    font-size: 13px; font-weight: 500;
+    transition: all 0.2s;
+  }
+  .cat-chip:hover { border-color: var(--gold-dim); background: var(--gold-glow); }
+  .cat-emoji { font-size: 18px; }
+
+  /* ── SAMPLE PROMPTS ── */
+  .prompts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-top: 56px; }
+  .prompt-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .prompt-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+  .prompt-card-header {
+    padding: 24px 28px 0;
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .prompt-number { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 300; color: var(--border-light); line-height: 1; }
+  .prompt-card-body { padding: 16px 28px 28px; }
+  .prompt-title { font-size: 18px; font-weight: 500; margin-bottom: 16px; }
+  .prompt-preview {
+    font-family: 'DM Mono', monospace; font-size: 12.5px; line-height: 1.7;
+    color: var(--muted); background: var(--surface-2);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 18px; position: relative;
+  }
+  .prompt-preview.collapsed {
+    max-height: 80px; overflow: hidden;
+  }
+  .prompt-preview.collapsed::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 40px;
+    background: linear-gradient(transparent, var(--surface-2));
+  }
+  .prompt-expand {
+    margin-top: 14px; font-size: 13px; color: var(--gold);
+    cursor: pointer; display: flex; align-items: center; gap: 6px;
+    background: none; border: none; padding: 0; font-family: inherit;
+    transition: opacity 0.2s;
+  }
+  .prompt-expand:hover { opacity: 0.8; }
+
+  /* ── WHATS INSIDE ── */
+  .inside-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 56px; }
+  @media (max-width: 700px) { .inside-grid { grid-template-columns: 1fr; } }
+  .inside-card {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 24px; border-radius: var(--radius);
+    border: 1px solid var(--border); background: var(--surface);
+    transition: all 0.2s;
+  }
+  .inside-card:hover { border-color: var(--border-light); }
+  .inside-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300;
+    color: var(--gold); line-height: 1; flex-shrink: 0; width: 28px;
+  }
+  .inside-card h4 { font-size: 15px; font-weight: 500; margin-bottom: 5px; }
+  .inside-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* ── BONUSES ── */
+  .bonuses-section { background: var(--graphite); }
+  .bonuses-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 56px; }
+  .bonus-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 32px;
+    position: relative; overflow: hidden;
+    transition: all 0.3s;
+  }
+  .bonus-card:hover { border-color: rgba(201,168,76,0.25); transform: translateY(-3px); }
+  .bonus-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  }
+  .bonus-icon { font-size: 32px; margin-bottom: 20px; }
+  .bonus-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .bonus-card h3 { font-size: 19px; font-weight: 500; margin-bottom: 12px; }
+  .bonus-card p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+  .bonus-value { margin-top: 20px; font-size: 13px; color: var(--muted-2); }
+  .bonus-value span { color: var(--gold); font-weight: 500; }
+
+  /* ── HOW IT WORKS ── */
+  .steps-row { display: flex; gap: 0; margin-top: 56px; position: relative; }
+  .steps-row::before {
+    content: ''; position: absolute; top: 28px; left: 32px; right: 32px;
+    height: 1px; background: var(--border); z-index: 0;
+  }
+  @media (max-width: 700px) { .steps-row { flex-direction: column; } .steps-row::before { display: none; } }
+  .step { flex: 1; text-align: center; padding: 0 16px; position: relative; z-index: 1; }
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--surface); border: 1px solid var(--border-light);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400;
+    margin: 0 auto 20px; color: var(--gold);
+  }
+  .step h4 { font-size: 15px; font-weight: 500; margin-bottom: 8px; }
+  .step p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* ── COACHING ── */
+  .coaching-section { background: var(--graphite); }
+  .coaching-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  @media (max-width: 900px) { .coaching-inner { grid-template-columns: 1fr; } }
+  .coaching-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 40px; position: relative; overflow: hidden;
+  }
+  .coaching-card::after {
+    content: ''; position: absolute; bottom: -80px; right: -80px;
+    width: 240px; height: 240px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(74,143,232,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .coaching-features { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; }
+  .coaching-feature { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+  .check { color: var(--emerald); font-size: 16px; flex-shrink: 0; }
+  .coaching-highlights { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+  .coaching-highlights li {
+    display: flex; gap: 12px; align-items: flex-start;
+    font-size: 14px; color: var(--muted);
+    padding: 14px 16px; background: var(--surface-2);
+    border-radius: 10px; border: 1px solid var(--border);
+  }
+  .hi-icon { font-size: 18px; flex-shrink: 0; }
+
+  /* ── PRICING ── */
+  .pricing-section { position: relative; overflow: hidden; }
+  .pricing-section::before {
+    content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; align-items: end; }
+  @media (max-width: 900px) { .pricing-grid { grid-template-columns: 1fr; } }
+  .pricing-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 36px; position: relative;
+    transition: all 0.3s ease;
+  }
+  .pricing-card:hover { transform: translateY(-4px); box-shadow: 0 24px 64px rgba(0,0,0,0.4); }
+  .pricing-card.featured {
+    border-color: var(--gold);
+    background: linear-gradient(145deg, var(--surface) 0%, rgba(201,168,76,0.04) 100%);
+    transform: translateY(-12px);
+  }
+  .pricing-card.featured:hover { transform: translateY(-16px); }
+  .pricing-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: var(--black);
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 5px 16px; border-radius: 100px; white-space: nowrap;
+  }
+  .plan-name { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .plan-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 400; margin-bottom: 8px; }
+  .plan-price { display: flex; align-items: baseline; gap: 6px; margin: 20px 0; }
+  .plan-price .currency { font-size: 20px; font-weight: 400; color: var(--muted); align-self: flex-start; margin-top: 4px; }
+  .plan-price .amount { font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 300; line-height: 1; }
+  .plan-price .period { font-size: 14px; color: var(--muted); }
+  .plan-price .free { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 300; color: var(--emerald); }
+  .plan-desc { font-size: 13px; color: var(--muted); margin-bottom: 24px; line-height: 1.6; }
+  .plan-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+  .plan-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--off-white); }
+  .plan-features li.muted { color: var(--muted-2); }
+  .plan-features .li-check { color: var(--emerald); flex-shrink: 0; font-size: 14px; margin-top: 2px; }
+  .plan-features .li-cross { color: var(--muted-2); flex-shrink: 0; font-size: 14px; margin-top: 2px; }
+  .plan-btn {
+    width: 100%; padding: 14px; border-radius: var(--radius);
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    border: none; font-family: inherit; letter-spacing: 0.01em;
+    transition: all 0.25s ease;
+  }
+  .plan-btn-primary { background: var(--gold); color: var(--black); }
+  .plan-btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(201,168,76,0.3); }
+  .plan-btn-outline { background: transparent; color: var(--white); border: 1px solid var(--border-light); }
+  .plan-btn-outline:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.04); }
+  .money-back { text-align: center; margin-top: 40px; font-size: 14px; color: var(--muted); }
+  .money-back span { color: var(--gold); }
+
+  /* ── LEAD CAPTURE ── */
+  .lead-section { background: var(--graphite); }
+  .lead-inner { max-width: 600px; margin: 0 auto; text-align: center; }
+  .lead-form { margin-top: 40px; display: flex; flex-direction: column; gap: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+  .form-input {
+    width: 100%; padding: 14px 18px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); color: var(--white);
+    font-size: 15px; font-family: inherit;
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-input:focus { border-color: var(--gold); }
+  .form-input::placeholder { color: var(--muted-2); }
+  .form-select-wrap { position: relative; }
+  .form-select {
+    width: 100%; padding: 14px 18px; appearance: none;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); color: var(--white);
+    font-size: 15px; font-family: inherit;
+    cursor: pointer; outline: none; transition: border-color 0.2s;
+  }
+  .form-select:focus { border-color: var(--gold); }
+  .form-select option { background: var(--graphite); }
+  .form-select-wrap::after {
+    content: '▾'; position: absolute; right: 16px; top: 50%;
+    transform: translateY(-50%); color: var(--muted); pointer-events: none;
+    font-size: 14px;
+  }
+  .payment-notice { font-size: 13px; color: var(--muted-2); display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px; }
+  .payment-icons { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; }
+  .payment-icon {
+    padding: 4px 10px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; font-size: 11px; font-weight: 600; color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── SUCCESS STATE (hidden by default) ── */
+  .success-state { display: none; text-align: center; padding: 60px 40px; }
+  .success-icon { font-size: 56px; margin-bottom: 20px; }
+  .success-state h3 { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; margin-bottom: 14px; }
+  .success-state p { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 28px; }
+
+  /* ── FAQ ── */
+  .faq-list { max-width: 720px; margin: 56px auto 0; display: flex; flex-direction: column; gap: 0; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-q {
+    width: 100%; text-align: left; padding: 22px 0;
+    background: none; border: none; color: var(--white);
+    font-size: 16px; font-weight: 500; font-family: inherit;
+    cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  }
+  .faq-q:hover { color: var(--gold); }
+  .faq-icon { font-size: 20px; color: var(--muted); transition: transform 0.3s, color 0.2s; flex-shrink: 0; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); color: var(--gold); }
+  .faq-a {
+    font-size: 15px; color: var(--muted); line-height: 1.7;
+    padding: 0 0 22px; max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+  }
+  .faq-item.open .faq-a { max-height: 300px; padding-bottom: 22px; }
+
+  /* ── FINAL CTA ── */
+  .final-cta {
+    background: linear-gradient(135deg, var(--graphite) 0%, var(--surface) 100%);
+    text-align: center; padding: 120px 0; position: relative; overflow: hidden;
+  }
+  .final-cta::before {
+    content: ''; position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 500px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.07) 0%, transparent 65%);
+  }
+  .final-cta-inner { position: relative; z-index: 1; }
+  .final-cta .section-title { margin: 16px auto 20px; max-width: 700px; }
+  .final-cta .section-sub { margin: 0 auto 40px; }
+  .final-cta-btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 40px 0; border-top: 1px solid var(--border);
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    text-align: center;
+  }
+  footer .nav-logo { font-size: 18px; }
+  footer p { font-size: 13px; color: var(--muted-2); }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0; transform: translateY(24px);
+    animation: fadeUp 0.7s ease forwards;
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.4s; }
+
+  /* ── STICKY MOBILE CTA ── */
+  .mobile-sticky-cta {
+    display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 90;
+    padding: 14px 20px; background: rgba(10,10,11,0.95); backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+  }
+  .mobile-sticky-cta .btn-primary { width: 100%; justify-content: center; }
+  @media (max-width: 768px) { .mobile-sticky-cta { display: block; } }
+
+  /* ── BOOKING MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 48px; max-width: 520px; width: 100%;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute; top: 18px; right: 20px;
+    background: none; border: none; color: var(--muted);
+    font-size: 22px; cursor: pointer; transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--white); }
+  .modal h3 { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 300; margin-bottom: 12px; }
+  .modal p { font-size: 15px; color: var(--muted); margin-bottom: 28px; }
+  /* Booking calendar placeholder */
+  .booking-placeholder {
+    background: var(--surface-2); border: 1px dashed var(--border-light);
+    border-radius: var(--radius); padding: 40px; text-align: center;
+    color: var(--muted); font-size: 14px; line-height: 1.7;
+  }
+  .booking-placeholder strong { color: var(--gold); display: block; margin-bottom: 8px; font-size: 16px; }
+
+  /* ── SCROLL PROGRESS ── */
+  .scroll-progress {
+    position: fixed; top: 0; left: 0; height: 2px; z-index: 200;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transition: width 0.1s linear;
+  }
+</style>
+</head>
+<body>
+
+<!-- Scroll progress indicator -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Navigation -->
+<nav id="mainNav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">CoachGPT <span>Prompt Mastery</span></a>
+    <div class="nav-links">
+      <a href="#prompts">Sample Prompts</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#coaching">Coaching</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#pricing" class="nav-cta">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-left fade-in">
+        <div class="hero-eyebrow">
+          <span class="tag">✦ Premium AI Coaching System</span>
+        </div>
+        <h1 class="hero-title">
+          Turn ChatGPT Into<br>Your <em>Personal</em><br>Coach
+        </h1>
+        <p class="hero-subtitle">
+          20 precision-crafted coaching prompts that transform ChatGPT into your accountability partner, study strategist, fitness guide, and clarity coach — all in one premium bundle.
+        </p>
+        <div class="hero-ctas">
+          <a href="#pricing" class="btn-primary">Get Instant Access →</a>
+          <a href="#prompts" class="btn-secondary">See What's Inside</a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-item"><span class="trust-dot"></span>Instant Digital Delivery</div>
+          <div class="trust-item"><span class="trust-dot"></span>Works with Free ChatGPT</div>
+          <div class="trust-item"><span class="trust-dot"></span>Lifetime Access</div>
+        </div>
+      </div>
+      <div class="hero-visual fade-in delay-2">
+        <div class="hero-card-stack">
+          <div class="hero-card">
+            <div class="hero-card-label">Coaching Prompt</div>
+            <div class="hero-card-title">Fitness & Nutrition Coach</div>
+            <div class="hero-card-body">"Act as a realistic fitness and nutrition coach. Help me align my eating and exercise habits..."</div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card-label">Coaching Prompt</div>
+            <div class="hero-card-title">Deep Study Planner</div>
+            <div class="hero-card-body">"Act as an elite study strategist. I am studying [topic] and I need a focused session plan..."</div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card-label">Coaching Prompt · Premium</div>
+            <div class="hero-card-title">Procrastination Reset</div>
+            <div class="hero-card-body">"Act as a high-performance accountability coach. Help me understand exactly why I am procrastinating on [task]..."</div>
+            <div class="hero-card-footer">
+              <span class="badge">✦ Instant Access</span>
+              <span style="font-size:13px;color:var(--muted);">20 prompts included</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Social Proof Bar -->
+<div class="proof-bar">
+  <div class="proof-bar-inner">
+    <div class="proof-item">
+      <div class="proof-num">20</div>
+      <div class="proof-label">Premium Prompts</div>
+    </div>
+    <div class="proof-item">
+      <div class="proof-num">10+</div>
+      <div class="proof-label">Life Categories</div>
+    </div>
+    <div class="proof-item">
+      <div class="proof-num">3</div>
+      <div class="proof-label">Bonus Resources</div>
+    </div>
+    <div class="proof-item">
+      <div class="proof-num">60 min</div>
+      <div class="proof-label">Live Coaching Option</div>
+    </div>
+    <div class="proof-item">
+      <div class="proof-num">∞</div>
+      <div class="proof-label">Lifetime Access</div>
+    </div>
+  </div>
+</div>
+
+<!-- Pain Section -->
+<section class="section" id="pain">
+  <div class="container">
+    <div style="max-width:600px">
+      <span class="tag">The Problem</span>
+      <h2 class="section-title" style="margin-top:20px">ChatGPT is powerful.<br>But generic prompts<br><em class="serif" style="color:var(--gold);font-style:italic">get generic answers.</em></h2>
+      <p class="section-sub">Most people know ChatGPT can help them — but they don't know how to use it deeply. The result? Vague outputs, no follow-through, and the same problems on repeat.</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card"><div class="pain-icon">😶</div><h3>Generic Outputs</h3><p>You type "help me be more productive" and get a list you've read a hundred times. It doesn't know you.</p></div>
+      <div class="pain-card"><div class="pain-icon">🔁</div><h3>Procrastination Loops</h3><p>You know what you need to do. You just can't seem to start — or keep starting over.</p></div>
+      <div class="pain-card"><div class="pain-icon">📉</div><h3>Inconsistency</h3><p>You get motivated, build momentum, then drift. There's no structured system holding you to your goals.</p></div>
+      <div class="pain-card"><div class="pain-icon">🧩</div><h3>No Clear Structure</h3><p>You want to improve your habits, study, fitness — but it all feels disconnected and overwhelming.</p></div>
+      <div class="pain-card"><div class="pain-icon">💸</div><h3>Coaching Is Expensive</h3><p>Real personal coaching costs hundreds per hour. You want the support without the price tag.</p></div>
+      <div class="pain-card"><div class="pain-icon">⚙️</div><h3>You Need Depth, Not Tips</h3><p>Motivational content isn't the problem. You need a tool that asks the right questions and drives real action.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Solution Section -->
+<section class="section" id="solution" style="background:var(--graphite)">
+  <div class="container">
+    <div class="solution-inner">
+      <div>
+        <span class="tag">The Solution</span>
+        <h2 class="section-title" style="margin-top:20px">Not just prompts.<br>A <em class="serif" style="color:var(--gold);font-style:italic">coaching system</em><br>built for you.</h2>
+        <p class="section-sub">CoachGPT Prompt Mastery gives you precision-engineered prompts that turn ChatGPT into a structured, personalized coaching experience — across every area of your life.</p>
+        <div class="solution-features">
+          <div class="solution-feature"><div class="feature-icon">🎯</div><div class="feature-text"><h4>Targeted by Category</h4><p>Each prompt targets a specific pain point — from procrastination to nutrition to study sprints.</p></div></div>
+          <div class="solution-feature"><div class="feature-icon">🧠</div><div class="feature-text"><h4>Structured Self-Coaching</h4><p>The prompts guide ChatGPT to ask you the right questions — then build a real plan around your answers.</p></div></div>
+          <div class="solution-feature"><div class="feature-icon">⚡</div><div class="feature-text"><h4>Immediate Action Focus</h4><p>Every prompt ends with a clear next step. No vague advice. Just movement.</p></div></div>
+          <div class="solution-feature"><div class="feature-icon">♻️</div><div class="feature-text"><h4>Reusable, Every Week</h4><p>Come back to these prompts as your situation changes. They adapt to wherever you are.</p></div></div>
+        </div>
+      </div>
+      <div class="solution-visual">
+        <div style="margin-bottom:24px"><span class="tag">10 Coaching Categories</span></div>
+        <div class="categories-grid">
+          <div class="cat-chip"><span class="cat-emoji">🎯</span>Focus</div>
+          <div class="cat-chip"><span class="cat-emoji">📚</span>Study</div>
+          <div class="cat-chip"><span class="cat-emoji">⏱️</span>Procrastination</div>
+          <div class="cat-chip"><span class="cat-emoji">💪</span>Fitness</div>
+          <div class="cat-chip"><span class="cat-emoji">🥗</span>Nutrition</div>
+          <div class="cat-chip"><span class="cat-emoji">🔬</span>Research</div>
+          <div class="cat-chip"><span class="cat-emoji">🧘</span>Meditation</div>
+          <div class="cat-chip"><span class="cat-emoji">🔄</span>Habits</div>
+          <div class="cat-chip"><span class="cat-emoji">🌟</span>Confidence</div>
+          <div class="cat-chip"><span class="cat-emoji">⚡</span>Productivity</div>
+        </div>
+        <div style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border)">
+          <p style="font-size:13px;color:var(--muted);line-height:1.7">Works with <strong style="color:var(--white)">any ChatGPT plan</strong> — free or Plus. No subscriptions. No complicated setup. Just open ChatGPT, paste your prompt, and go.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sample Prompts Section -->
+<section class="section" id="prompts">
+  <div class="container">
+    <div style="max-width:600px">
+      <span class="tag">Sample Prompts</span>
+      <h2 class="section-title" style="margin-top:20px">See what's <em class="serif" style="color:var(--gold);font-style:italic">inside</em></h2>
+      <p class="section-sub">Here are 3 of the 20 premium prompts included in the bundle. These aren't generic templates — they're structured coaching frameworks that make ChatGPT ask you the right questions.</p>
+    </div>
+    <div class="prompts-grid">
+      <div class="prompt-card" onclick="togglePrompt(this)">
+        <div class="prompt-card-header">
+          <div class="prompt-number">01</div>
+          <span class="badge">Mindset</span>
+        </div>
+        <div class="prompt-card-body">
+          <div class="prompt-title">Procrastination Reset Prompt</div>
+          <div class="prompt-preview collapsed">"Act as a high-performance accountability coach. Help me understand exactly why I am procrastinating on [insert task]. Ask me targeted questions one at a time to identify whether the issue is fear, lack of clarity, perfectionism, low energy, or poor structure. Then create a practical reset plan for today with one small immediate action, one environmental adjustment, and one mindset reframe."</div>
+          <button class="prompt-expand">↓ Expand Prompt</button>
+        </div>
+      </div>
+      <div class="prompt-card" onclick="togglePrompt(this)">
+        <div class="prompt-card-header">
+          <div class="prompt-number">02</div>
+          <span class="badge">Study</span>
+        </div>
+        <div class="prompt-card-body">
+          <div class="prompt-title">Deep Study Session Planner</div>
+          <div class="prompt-preview collapsed">"Act as an elite study strategist. I am studying [insert subject/topic] and I need a focused study session plan. Ask me what I need to learn, how much time I have, and what level I am currently at. Then create a step-by-step study sprint with active recall, revision blocks, and a short self-test at the end."</div>
+          <button class="prompt-expand">↓ Expand Prompt</button>
+        </div>
+      </div>
+      <div class="prompt-card" onclick="togglePrompt(this)">
+        <div class="prompt-card-header">
+          <div class="prompt-number">03</div>
+          <span class="badge">Health</span>
+        </div>
+        <div class="prompt-card-body">
+          <div class="prompt-title">Fitness & Nutrition Alignment Coach</div>
+          <div class="prompt-preview collapsed">"Act as a realistic fitness and nutrition coach. Help me align my eating and exercise habits with my current goal: [insert fat loss / muscle gain / more energy / consistency]. Ask me about my current routine, obstacles, schedule, and eating habits. Then build me a simple weekly action plan I can actually stick to."</div>
+          <button class="prompt-expand">↓ Expand Prompt</button>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px">
+      <p style="font-size:15px;color:var(--muted);margin-bottom:20px">The full bundle includes 17 more prompts across focus, habits, confidence, meditation, research and more.</p>
+      <a href="#pricing" class="btn-primary">Get the Full Bundle →</a>
+    </div>
+  </div>
+</section>
+
+<!-- What's Inside Section -->
+<section class="section" style="background:var(--graphite)" id="inside">
+  <div class="container">
+    <div style="max-width:560px">
+      <span class="tag">What's Inside</span>
+      <h2 class="section-title" style="margin-top:20px">20 prompts. Every<br><em class="serif" style="color:var(--gold);font-style:italic">major pain point</em><br>covered.</h2>
+      <p class="section-sub">The full CoachGPT Prompt Mastery bundle is a structured self-coaching system — not a random collection of tips.</p>
+    </div>
+    <div class="inside-grid">
+      <div class="inside-card"><div class="inside-num">01</div><div><h4>Procrastination Reset</h4><p>Identify your root blocker and build a same-day action plan.</p></div></div>
+      <div class="inside-card"><div class="inside-num">02</div><div><h4>Deep Study Sprint</h4><p>Structure a focused session with active recall and self-testing.</p></div></div>
+      <div class="inside-card"><div class="inside-num">03</div><div><h4>Daily Focus Block</h4><p>Design a distraction-free work session around your priorities.</p></div></div>
+      <div class="inside-card"><div class="inside-num">04</div><div><h4>Habit Architecture</h4><p>Build consistent habits using trigger-routine-reward frameworks.</p></div></div>
+      <div class="inside-card"><div class="inside-num">05</div><div><h4>Fitness Alignment</h4><p>Create a weekly exercise plan you'll actually follow through on.</p></div></div>
+      <div class="inside-card"><div class="inside-num">06</div><div><h4>Nutrition Strategy</h4><p>Get a realistic meal framework aligned to your specific goal.</p></div></div>
+      <div class="inside-card"><div class="inside-num">07</div><div><h4>Confidence Builder</h4><p>Reframe self-limiting beliefs and build real self-assurance.</p></div></div>
+      <div class="inside-card"><div class="inside-num">08</div><div><h4>Mindful Clarity Reset</h4><p>Decompress, clear mental noise, and reset your mental state.</p></div></div>
+      <div class="inside-card"><div class="inside-num">09</div><div><h4>Research Deep Dive</h4><p>Navigate a complex topic methodically with structured frameworks.</p></div></div>
+      <div class="inside-card"><div class="inside-num">10</div><div><h4>Goal Clarity Session</h4><p>Define your real goals, remove ambiguity, and set a clear direction.</p></div></div>
+      <div class="inside-card"><div class="inside-num">11–20</div><div><h4>+ 10 More Premium Prompts</h4><p>Covering: morning rituals, evening reflection, accountability, decision-making, energy management, and weekly planning.</p></div></div>
+      <div class="inside-card" style="border-color:rgba(201,168,76,0.2);background:var(--gold-glow)"><div class="inside-num" style="color:var(--gold)">✦</div><div><h4 style="color:var(--gold)">Quick-Start Guide Included</h4><p>Learn how to personalize, follow-up prompt, and get elite ChatGPT responses fast.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Bonuses Section -->
+<section class="section bonuses-section" id="bonuses">
+  <div class="container">
+    <div style="text-align:center;max-width:560px;margin:0 auto">
+      <span class="tag">✦ Exclusive Bonuses</span>
+      <h2 class="section-title" style="margin-top:20px">Three resources that make the<br><em class="serif" style="color:var(--gold);font-style:italic">bundle complete</em></h2>
+      <p class="section-sub" style="margin:16px auto 0">Included with the Core Bundle and Elite tier — these bonuses aren't filler. They're the difference between reading prompts and actually changing.</p>
+    </div>
+    <div class="bonuses-grid">
+      <div class="bonus-card">
+        <div class="bonus-icon">📖</div>
+        <div class="bonus-label">Bonus 01</div>
+        <h3>Quick-Start Prompt Guide</h3>
+        <p>A concise playbook on how to use ChatGPT deeply — how to personalize prompts, structure follow-up questions, and get personalized, actionable outputs every time.</p>
+        <div class="bonus-value">Value: <span>Priceless if you're new to AI coaching</span></div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-icon">📓</div>
+        <div class="bonus-label">Bonus 02</div>
+        <h3>Personal Growth Planning Workbook</h3>
+        <p>A downloadable companion workbook to help you reflect, track your progress, define clear goals, and apply each prompt more deeply in your real life.</p>
+        <div class="bonus-value">Value: <span>Turns prompts into lasting change</span></div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-icon">🔄</div>
+        <div class="bonus-label">Bonus 03</div>
+        <h3>Weekly Reset & Accountability Pack</h3>
+        <p>A recurring prompt set designed to be used every Sunday. Reflection, planning, life admin reset, and accountability check-in — all in one structured flow.</p>
+        <div class="bonus-value">Value: <span>Builds the habit of weekly momentum</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="section" id="how-it-works" style="background:var(--graphite)">
+  <div class="container">
+    <div style="text-align:center;max-width:480px;margin:0 auto">
+      <span class="tag">How It Works</span>
+      <h2 class="section-title" style="margin-top:20px">Up and running in<br><em class="serif" style="color:var(--gold);font-style:italic">under 5 minutes</em></h2>
+    </div>
+    <div class="steps-row">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Choose Your Tier</h4>
+        <p>Select Starter (free), Core Bundle, or Elite — based on the level of support you want.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Enter Name & Email</h4>
+        <p>Your prompt bundle will be delivered directly to your inbox within minutes.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Complete Payment</h4>
+        <p>Secure checkout powered by Stripe. One-time payment. No subscriptions.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Receive Your Bundle</h4>
+        <p>Your prompts, bonuses, and resources land in your inbox instantly.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <h4>Book Your Session</h4>
+        <p>Elite tier buyers receive a booking link to schedule their 1:1 live coaching call.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Coaching Section -->
+<section class="section coaching-section" id="coaching">
+  <div class="container">
+    <div class="coaching-inner">
+      <div>
+        <span class="tag">✦ 1:1 Live Coaching</span>
+        <h2 class="section-title" style="margin-top:20px">Direct support.<br><em class="serif" style="color:var(--gold);font-style:italic">Real clarity.</em><br>Real results.</h2>
+        <p class="section-sub">The prompt bundle gives you a powerful self-coaching system. The live session gives you something the prompts alone can't — a real conversation with an actual coach who knows how to apply all of it to your specific situation.</p>
+        <div class="coaching-features">
+          <div class="coaching-feature"><span class="check">✓</span><span>Build clarity on your goals and what's actually blocking you</span></div>
+          <div class="coaching-feature"><span class="check">✓</span><span>Get help applying the prompt bundle to your life in the right order</span></div>
+          <div class="coaching-feature"><span class="check">✓</span><span>Receive a personalized productivity and mindset strategy</span></div>
+          <div class="coaching-feature"><span class="check">✓</span><span>Walk away with a tailored action plan and clear next steps</span></div>
+          <div class="coaching-feature"><span class="check">✓</span><span>Accountability — someone holding you to the standard you set</span></div>
+        </div>
+        <div style="margin-top:36px;display:flex;gap:14px;flex-wrap:wrap">
+          <a href="#pricing" class="btn-primary">Get the Elite Bundle →</a>
+          <button class="btn-secondary" onclick="openBookingModal()">Book a Session</button>
+        </div>
+      </div>
+      <div class="coaching-card">
+        <span class="tag">Session Includes</span>
+        <ul class="coaching-highlights">
+          <li><span class="hi-icon">🕐</span><div><strong style="display:block;margin-bottom:4px">60-Minute Session</strong><span style="font-size:13px;color:var(--muted)">A full hour, live and online, focused entirely on you.</span></div></li>
+          <li><span class="hi-icon">💻</span><div><strong style="display:block;margin-bottom:4px">Live Online Call</strong><span style="font-size:13px;color:var(--muted)">Via Zoom or Google Meet — no travel, no friction.</span></div></li>
+          <li><span class="hi-icon">🗺️</span><div><strong style="display:block;margin-bottom:4px">Personalized Coaching Roadmap</strong><span style="font-size:13px;color:var(--muted)">A structured plan tailored to your goals, challenges and priorities.</span></div></li>
+          <li><span class="hi-icon">📋</span><div><strong style="display:block;margin-bottom:4px">Follow-Up Action Summary</strong><span style="font-size:13px;color:var(--muted)">Optional session notes and action points sent after your call.</span></div></li>
+          <li><span class="hi-icon">📅</span><div><strong style="display:block;margin-bottom:4px">Easy Online Booking</strong><span style="font-size:13px;color:var(--muted)">After checkout, you receive your personal booking link immediately.</span></div></li>
+        </ul>
+        <div style="margin-top:24px;padding:16px;background:var(--gold-dim);border-radius:var(--radius);border:1px solid rgba(201,168,76,0.2)">
+          <p style="font-size:13px;color:var(--off-white);line-height:1.7">This session is included with the <strong style="color:var(--gold)">CoachGPT Elite</strong> tier. It's also available as a standalone add-on after purchasing the Core Bundle.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="section pricing-section" id="pricing">
+  <div class="container">
+    <div style="text-align:center;max-width:520px;margin:0 auto">
+      <span class="tag">Pricing</span>
+      <h2 class="section-title" style="margin-top:20px">Choose your<br><em class="serif" style="color:var(--gold);font-style:italic">level of support</em></h2>
+      <p class="section-sub" style="margin:16px auto 0">One-time payment. No subscriptions. Lifetime access to everything in your tier.</p>
+    </div>
+    <div class="pricing-grid">
+
+      <!-- Starter -->
+      <div class="pricing-card">
+        <div class="plan-name">Starter</div>
+        <div class="plan-title">Prompt Starter Pack</div>
+        <div class="plan-price"><span class="free">Free</span></div>
+        <div class="plan-desc">Perfect for exploring the system. Get 3 of the most popular coaching prompts delivered straight to your inbox.</div>
+        <ul class="plan-features">
+          <li><span class="li-check">✓</span>3 Sample Coaching Prompts</li>
+          <li><span class="li-check">✓</span>Instant Email Delivery</li>
+          <li><span class="li-check">✓</span>Works with Free ChatGPT</li>
+          <li class="muted"><span class="li-cross">✕</span>Full 20-Prompt Bundle</li>
+          <li class="muted"><span class="li-cross">✕</span>Bonus Resources</li>
+          <li class="muted"><span class="li-cross">✕</span>Live Coaching Session</li>
+        </ul>
+        <button class="plan-btn plan-btn-outline" onclick="handleCheckout('starter')">Get Free Prompts</button>
+      </div>
+
+      <!-- Core Bundle (Featured) -->
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Most Popular</div>
+        <div class="plan-name">Core Bundle</div>
+        <div class="plan-title">CoachGPT Prompt Mastery</div>
+        <div class="plan-price">
+          <span class="currency">NZ$</span>
+          <span class="amount">39</span>
+          <span class="period">one-time</span>
+        </div>
+        <div class="plan-desc">The complete self-coaching system. 20 premium prompts, 3 bonuses, and everything you need to use ChatGPT deeply.</div>
+        <ul class="plan-features">
+          <li><span class="li-check">✓</span>All 20 Premium Coaching Prompts</li>
+          <li><span class="li-check">✓</span>Quick-Start Prompt Guide</li>
+          <li><span class="li-check">✓</span>Personal Growth Workbook</li>
+          <li><span class="li-check">✓</span>Weekly Reset Prompt Pack</li>
+          <li><span class="li-check">✓</span>Instant Email Delivery</li>
+          <li><span class="li-check">✓</span>Lifetime Access</li>
+          <li class="muted"><span class="li-cross">✕</span>Live 1:1 Coaching Session</li>
+        </ul>
+        <button class="plan-btn plan-btn-primary" onclick="handleCheckout('core')">Get Instant Access →</button>
+      </div>
+
+      <!-- Elite -->
+      <div class="pricing-card">
+        <div class="plan-name">Premium · VIP</div>
+        <div class="plan-title">CoachGPT Elite</div>
+        <div class="plan-price">
+          <span class="currency">NZ$</span>
+          <span class="amount">149</span>
+          <span class="period">one-time</span>
+        </div>
+        <div class="plan-desc">Everything in the bundle, plus a live 60-minute 1:1 coaching session tailored entirely to your goals and situation.</div>
+        <ul class="plan-features">
+          <li><span class="li-check">✓</span>Everything in Core Bundle</li>
+          <li><span class="li-check">✓</span>All 3 Bonus Resources</li>
+          <li><span class="li-check">✓</span><strong style="color:var(--gold)">1 x 60-Min Live Coaching Call</strong></li>
+          <li><span class="li-check">✓</span>Personalised Coaching Roadmap</li>
+          <li><span class="li-check">✓</span>Follow-Up Action Summary</li>
+          <li><span class="li-check">✓</span>Priority Booking Access</li>
+        </ul>
+        <button class="plan-btn plan-btn-primary" style="background:var(--surface-2);color:var(--gold);border:1px solid var(--gold)" onclick="handleCheckout('elite')">Get Elite Access →</button>
+      </div>
+
+    </div>
+    <div class="money-back">
+      🔒 Secure checkout powered by Stripe · <span>30-day satisfaction guarantee</span> · Instant digital delivery
+    </div>
+  </div>
+</section>
+
+<!-- Lead Capture + Checkout Section -->
+<section class="section-sm lead-section" id="checkout">
+  <div class="container">
+    <div class="lead-inner">
+      <span class="tag" style="margin:0 auto;display:table">Get Started Now</span>
+      <h2 class="section-title" style="margin-top:20px;text-align:center">Start with the<br><em class="serif" style="color:var(--gold);font-style:italic">free prompts</em></h2>
+      <p style="text-align:center;color:var(--muted);margin-top:14px;font-size:15px">Enter your details below and choose your tier. Your bundle arrives instantly.</p>
+      <div class="lead-form" id="checkoutForm">
+        <div class="form-row">
+          <input type="text" class="form-input" placeholder="First Name" id="firstName" required>
+          <input type="text" class="form-input" placeholder="Last Name" id="lastName">
+        </div>
+        <input type="email" class="form-input" placeholder="Email Address" id="emailAddress" required>
+        <div class="form-select-wrap">
+          <select class="form-select" id="tierSelect" onchange="updateCheckoutTier(this.value)">
+            <option value="starter">Free Starter Pack — Free</option>
+            <option value="core">CoachGPT Prompt Mastery — NZ$39</option>
+            <option value="elite">CoachGPT Elite (incl. 1:1 Coaching) — NZ$149</option>
+          </select>
+        </div>
+        <button class="btn-primary" style="width:100%;justify-content:center;padding:16px" onclick="submitCheckout()">
+          Continue to Checkout →
+        </button>
+        <div class="payment-notice">
+          <span>🔒</span> Secure payment via Stripe. Your data is never shared.
+        </div>
+        <div class="payment-icons">
+          <span class="payment-icon">VISA</span>
+          <span class="payment-icon">MC</span>
+          <span class="payment-icon">AMEX</span>
+          <span class="payment-icon">STRIPE</span>
+        </div>
+      </div>
+      <!-- Success state -->
+      <div class="success-state" id="successState">
+        <div class="success-icon">🎉</div>
+        <h3>You're in. Welcome to CoachGPT.</h3>
+        <p>Check your inbox — your prompts are on their way. If you purchased the Elite tier, your booking link is included in that email.</p>
+        <a href="#" class="btn-primary" id="bookingCta" style="display:none;margin:0 auto">Book Your Coaching Session →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="section" id="faq" style="background:var(--graphite)">
+  <div class="container">
+    <div style="text-align:center;max-width:480px;margin:0 auto">
+      <span class="tag">FAQ</span>
+      <h2 class="section-title" style="margin-top:20px">Common<br><em class="serif" style="color:var(--gold);font-style:italic">questions</em></h2>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What exactly do I receive? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Depending on your tier: the Starter pack includes 3 sample prompts delivered by email. The Core Bundle includes all 20 premium prompts plus 3 bonus resources (Quick-Start Guide, Growth Workbook, and Weekly Reset Pack). The Elite tier includes everything in the Core Bundle plus a 60-minute live 1:1 coaching session with booking access.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Is this beginner friendly? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Absolutely. The prompts include a quick-start guide that walks you through how to use them effectively. No prior experience with ChatGPT or AI is needed — if you can type and read, you can use these prompts right away.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Do I need ChatGPT Plus? <span class="faq-icon">+</span></button>
+        <div class="faq-a">No. Every prompt in the bundle is designed to work with the free version of ChatGPT. If you do have Plus, you'll get even richer responses — but it's not required.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How are the prompts delivered? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Immediately after purchase, you'll receive an email with your full bundle as a digital download. You can access the prompts on any device, at any time. The delivery is instant and automated.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How does the live coaching session work? <span class="faq-icon">+</span></button>
+        <div class="faq-a">After purchasing the Elite tier, you receive a personal booking link in your welcome email. You choose a time that works for you from available slots. The session is conducted live via video call (Zoom or Google Meet) and lasts 60 minutes, focused entirely on your goals and applying the prompt system to your situation.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How do I book my coaching session? <span class="faq-icon">+</span></button>
+        <div class="faq-a">After purchasing the Elite tier, a booking link is sent to your email automatically. You'll be directed to a calendar booking system (Calendly or Cal.com) where you can choose your preferred date and time. No back-and-forth emails needed.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Is the coaching session included in all tiers? <span class="faq-icon">+</span></button>
+        <div class="faq-a">No. The live coaching session is exclusive to the Elite tier. It can also be added on as a separate purchase after buying the Core Bundle — just reach out after purchase and we'll arrange it for you.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Can I reuse the prompts? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Yes — indefinitely. The prompts are designed to be reused as your situation changes and evolves. Come back to the Procrastination Reset in a new week, update the focus session for a new project, or run the fitness prompt again after a new goal shifts. You have lifetime access.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="final-cta" id="final-cta">
+  <div class="container">
+    <div class="final-cta-inner">
+      <span class="tag" style="margin:0 auto;display:table">Ready When You Are</span>
+      <h2 class="section-title serif" style="margin:20px auto">Stop settling for<br><em style="color:var(--gold)">generic answers.</em></h2>
+      <p class="section-sub" style="margin:0 auto 40px">ChatGPT is already capable of being your personal coach, study partner, and accountability system. You just need the right prompts to unlock it.</p>
+      <div class="final-cta-btns">
+        <a href="#checkout" class="btn-primary" onclick="document.getElementById('tierSelect').value='starter'">Get Free Prompts →</a>
+        <a href="#checkout" class="btn-primary" onclick="document.getElementById('tierSelect').value='core'" style="background:var(--surface-2);color:var(--gold);border:1px solid var(--gold)">Buy the Bundle — NZ$39</a>
+        <a href="#checkout" class="btn-primary" onclick="document.getElementById('tierSelect').value='elite'" style="background:transparent;color:var(--white);border:1px solid var(--border-light)">Get Elite + Coaching — NZ$149</a>
+      </div>
+      <p style="margin-top:28px;font-size:13px;color:var(--muted-2)">🔒 Secure checkout · Instant delivery · 30-day guarantee</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <a href="#" class="nav-logo">CoachGPT <span>Prompt Mastery</span></a>
+  <p>Premium ChatGPT Coaching Prompts for Focus, Growth, Performance & Personal Transformation</p>
+  <p style="font-size:12px;color:var(--muted-2)">© 2025 CoachGPT Prompt Mastery · All rights reserved</p>
+</footer>
+
+<!-- Mobile Sticky CTA -->
+<div class="mobile-sticky-cta" id="mobileCta">
+  <a href="#pricing" class="btn-primary">Get Instant Access →</a>
+</div>
+
+<!-- Booking Modal -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeBookingModal()">×</button>
+    <h3>Book Your Coaching Session</h3>
+    <p>Select a time that works for you. Sessions are conducted live via video call.</p>
+    <!-- INTEGRATION POINT: Replace this placeholder with your Calendly/TidyCal/Cal.com embed -->
+    <div class="booking-placeholder">
+      <strong>📅 Booking Calendar</strong>
+      <!-- Option A: Calendly inline embed -->
+      <!-- <div class="calendly-inline-widget" data-url="https://calendly.com/YOUR_USERNAME/coaching" style="min-width:320px;height:630px;"></div> -->
+      <!-- <script src="https://assets.calendly.com/assets/external/widget.js"></script> -->
+
+      <!-- Option B: Cal.com embed -->
+      <!-- <cal-inline calLink="YOUR_USERNAME/coaching"></cal-inline> -->
+      <!-- <script type="module" src="https://cal.com/embed.js"></script> -->
+
+      <!-- Option C: Simple button link -->
+      Connect your booking calendar here.<br><br>
+      Recommended: <strong>Calendly</strong>, <strong>TidyCal</strong>, or <strong>Cal.com</strong><br><br>
+      After purchase, replace this with your booking embed or redirect link.
+    </div>
+    <div style="margin-top:20px;font-size:13px;color:var(--muted)">
+      Booking access is automatically unlocked for Elite tier purchasers after checkout.
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── SCROLL PROGRESS ──
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = (scrolled / maxScroll) * 100;
+    document.getElementById('scrollProgress').style.width = pct + '%';
+  });
+
+  // ── PROMPT EXPAND ──
+  function togglePrompt(card) {
+    const preview = card.querySelector('.prompt-preview');
+    const btn = card.querySelector('.prompt-expand');
+    const isCollapsed = preview.classList.contains('collapsed');
+    preview.classList.toggle('collapsed', !isCollapsed);
+    btn.textContent = isCollapsed ? '↑ Collapse' : '↓ Expand Prompt';
+    card.style.border = isCollapsed ? '1px solid rgba(201,168,76,0.35)' : '';
+  }
+
+  // ── FAQ ACCORDION ──
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // ── BOOKING MODAL ──
+  function openBookingModal() {
+    document.getElementById('bookingModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeBookingModal() {
+    document.getElementById('bookingModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('bookingModal').addEventListener('click', function(e) {
+    if (e.target === this) closeBookingModal();
+  });
+
+  // ── PRICING CTA → CHECKOUT ──
+  function handleCheckout(tier) {
+    document.getElementById('tierSelect').value = tier;
+    document.getElementById('checkout').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  // ── TIER SELECT UPDATE ──
+  function updateCheckoutTier(val) {
+    // Could update button text based on tier selection
+    const btn = document.querySelector('#checkoutForm .btn-primary');
+    const labels = {
+      starter: 'Get Free Prompts →',
+      core: 'Continue to Checkout — NZ$39 →',
+      elite: 'Continue to Checkout — NZ$149 →'
+    };
+    btn.textContent = labels[val] || 'Continue to Checkout →';
+  }
+
+  // ── CHECKOUT SUBMIT ──
+  function submitCheckout() {
+    const firstName = document.getElementById('firstName').value.trim();
+    const email = document.getElementById('emailAddress').value.trim();
+    const tier = document.getElementById('tierSelect').value;
+
+    if (!firstName || !email) {
+      alert('Please enter your name and email address.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      alert('Please enter a valid email address.');
+      return;
+    }
+
+    // ── INTEGRATION POINT: STRIPE CHECKOUT ──
+    // For paid tiers, redirect to Stripe Checkout session:
+    //
+    // const stripePrices = {
+    //   core: 'price_XXXXXXXXXXXXXX',   // Replace with your Stripe price ID
+    //   elite: 'price_YYYYYYYYYYYYYY',  // Replace with your Stripe price ID
+    // };
+    //
+    // if (tier !== 'starter') {
+    //   fetch('/api/create-checkout-session', {
+    //     method: 'POST',
+    //     headers: { 'Content-Type': 'application/json' },
+    //     body: JSON.stringify({ priceId: stripePrices[tier], email, firstName })
+    //   })
+    //   .then(r => r.json())
+    //   .then(data => window.location.href = data.url);
+    //   return;
+    // }
+
+    // ── INTEGRATION POINT: EMAIL CAPTURE (free tier) ──
+    // Send to your email service (Mailchimp, ConvertKit, Klaviyo, etc.):
+    //
+    // fetch('/api/subscribe', {
+    //   method: 'POST',
+    //   headers: { 'Content-Type': 'application/json' },
+    //   body: JSON.stringify({ firstName, email, tier })
+    // });
+
+    // Demo: show success state
+    document.getElementById('checkoutForm').style.display = 'none';
+    const ss = document.getElementById('successState');
+    ss.style.display = 'block';
+
+    if (tier === 'elite') {
+      const bookCta = document.getElementById('bookingCta');
+      bookCta.style.display = 'inline-flex';
+      bookCta.onclick = (e) => { e.preventDefault(); openBookingModal(); };
+    }
+  }
+
+  // ── NAV SCROLL EFFECT ──
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('mainNav');
+    nav.style.background = window.scrollY > 60
+      ? 'rgba(10,10,11,0.95)'
+      : 'rgba(10,10,11,0.85)';
+  });
+
+  // ── MOBILE STICKY CTA HIDE NEAR FOOTER ──
+  window.addEventListener('scroll', () => {
+    const hero = document.getElementById('hero');
+    const heroBound = hero.getBoundingClientRect().bottom;
+    document.getElementById('mobileCta').style.display = heroBound < 0 ? 'block' : 'none';
+  });
+
+  // Initialise select label
+  document.getElementById('tierSelect').addEventListener('change', function() {
+    updateCheckoutTier(this.value);
+  });
+</script>
+</body>
+</html>
